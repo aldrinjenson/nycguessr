@@ -2,7 +2,7 @@
 
 Guess the NYC intersection from a **live traffic camera**.
 
-**Play:** https://nycguessr.vercel.app
+**Play:** https://nycguessr.vercel.app · [Launch post on X](https://x.com/aldrinjenson/status/2045946164634059182)
 
 ![NYCGuessr: a full five-round game, from live camera to pin to reveal to share card](docs/demo.gif)
 
