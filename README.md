@@ -4,6 +4,8 @@ Guess the NYC intersection from a **live traffic camera**.
 
 **Play:** https://nycguessr.vercel.app
 
+![NYCGuessr: a full five-round game, from live camera to pin to reveal to share card](docs/demo.gif)
+
 A GeoGuessr-style game built on top of the NYC Department of Transportation's
 public traffic camera feeds. You get a live image from one of 960+ DOT cameras
 across the five boroughs; you drop a pin on the map where you think it is;
@@ -27,7 +29,7 @@ closer pins score more points. Five rounds, 20 seconds each.
 
 - Single `index.html`, vanilla JS, no build step.
 - [Leaflet](https://leafletjs.com/) for the map.
-- Dark CartoCDN tiles, with a CSS contrast boost so street labels pop.
+- OpenStreetMap tiles, inverted into a dark map with a CSS filter (no tile API key needed).
 - Web Audio API for sound effects (no assets bundled; tones generated at runtime).
 - `cameras.js` is the one-time scraped list of NYC DOT cameras
   (`{name, lat, lng, area, imageUrl}` per camera), ~160 KB.
@@ -73,8 +75,7 @@ Formal data-access agreements for NYC DOT feeds go through
 - Inspired by [Traffic Cam Photobooth](https://trafficcamphotobooth.com) by
   [Morry Kolman](https://wttdotm.com), which first popularized the idea of
   treating NYC's public camera feeds as a creative surface.
-- Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
-  and [CARTO](https://carto.com/attributions).
+- Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - Camera imagery © NYC Department of Transportation.
 
 ## License

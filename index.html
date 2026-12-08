@@ -180,7 +180,8 @@
   #map { width: 100%; height: 100%; }
   .leaflet-container { background: #0e1013; }
   /* Brighten the dark tiles so street labels + streets are legible */
-  .leaflet-tile-pane { filter: contrast(1.1) brightness(1.8) saturate(1.3); }
+  /* OSM's standard (light) tiles, inverted into a dark map; streets and labels stay readable. */
+  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.6); }
 
   .map-actions {
     position: absolute;
@@ -373,6 +374,7 @@
     border: 1.5px solid var(--accent); font-size: 14px; font-weight: 600; z-index: 10000;
     opacity: 0; transition: opacity 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.6);
     max-width: 90%; text-align: center;
+    pointer-events: none; /* invisible toast must not swallow clicks on buttons beneath it */
   }
   .toast.show { opacity: 1; }
 
@@ -602,10 +604,12 @@
       attributionControl: false,
       worldCopyJump: false,
     });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png', {
+    // CARTO's basemaps started requiring an API key (tiles render "API KEY REQUIRED"),
+    // so use OpenStreetMap's standard tiles, darkened via CSS above.
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
     }).addTo(state.map);
-    L.control.attribution({ prefix: false }).addAttribution('© OSM · CARTO').addTo(state.map);
+    L.control.attribution({ prefix: false }).addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors').addTo(state.map);
 
     state.map.on('click', (e) => {
       setGuess(e.latlng);
